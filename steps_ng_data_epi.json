@@ -1,0 +1,48 @@
+# File: steps_ng_data_epi.json
+{
+  "meta": {
+    "name": "STEPS epi config",
+    "version": "nextgen",
+    "notes": "Response time is fixed at 7 days in the UI but multipliers are retained."
+  },
+  "defaults": {
+    "tier": "frontline",
+    "traineesPerCohort": 25,
+    "numCohorts": 6,
+    "planningYears": 5,
+    "responseDaysFixed": 7,
+    "economicCost": false,
+    "displayCurrency": "INR",
+    "inrPerUsd": 83,
+    "discountRate": 0.03,
+    "discountOutbreak": false
+  },
+  "tiers": {
+    "frontline": {
+      "label": "Frontline",
+      "gradRate": 0.90,
+      "outbreaksPerCohortPerYear": 0.30,
+      "valuePerGraduateInr": 0,
+      "valuePerOutbreakInr": 20000000000
+    },
+    "intermediate": {
+      "label": "Intermediate",
+      "gradRate": 0.90,
+      "outbreaksPerCohortPerYear": 0.50,
+      "valuePerGraduateInr": 0,
+      "valuePerOutbreakInr": 20000000000
+    },
+    "advanced": {
+      "label": "Advanced",
+      "gradRate": 0.95,
+      "outbreaksPerCohortPerYear": 0.80,
+      "valuePerGraduateInr": 0,
+      "valuePerOutbreakInr": 20000000000
+    }
+  },
+  "responseMultipliers": {
+    "30": 1.0,
+    "15": 1.2,
+    "7": 1.5
+  }
+}

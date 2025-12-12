@@ -1,0 +1,99 @@
+# File: steps_ng_content.json
+{
+  "header": {
+    "subtitle": "FETP India Decision Aid",
+    "line1": "World Bank / WHO style",
+    "line2": "Local-first static GitHub deployment"
+  },
+  "tabs": [
+    { "id": "aboutTab", "label": "About" },
+    { "id": "attributesTab", "label": "Attributes" },
+    { "id": "settingsTab", "label": "Settings" },
+    { "id": "configTab", "label": "Configuration" },
+    { "id": "resultsTab", "label": "Results" },
+    { "id": "costingTab", "label": "Costing" },
+    { "id": "sensitivityTab", "label": "Sensitivity" },
+    { "id": "copilotTab", "label": "Copilot" },
+    { "id": "technicalTab", "label": "Technical appendix" }
+  ],
+  "tooltips": {
+    "aboutTip": "Replace this tooltip with your original wording.",
+    "headlineTip": "Replace this tooltip with your original wording.",
+    "videoTip": "Replace this tooltip with your original wording.",
+    "attrTip": "Replace this tooltip with your original wording.",
+    "settingsTip": "Replace this tooltip with your original wording.",
+    "sourcesTip": "Replace this tooltip with your original wording.",
+    "configTip": "Replace this tooltip with your original wording.",
+    "assumpTip": "Replace this tooltip with your original wording.",
+    "resultsTip": "Replace this tooltip with your original wording.",
+    "costingTip": "Replace this tooltip with your original wording.",
+    "exportTip": "Replace this tooltip with your original wording.",
+    "sensTip": "Replace this tooltip with your original wording.",
+    "copilotTip": "Replace this tooltip with your original wording.",
+    "techTip": "Replace this tooltip with your original wording."
+  },
+  "sections": {
+    "about": {
+      "title": "Purpose",
+      "html": "<p>Paste your original About tab text here verbatim.</p><p class=\"muted\">This build is fully functional as a static site and reads configuration and content from JSON files in the same folder.</p>"
+    },
+    "attributes": {
+      "title": "Attributes and levels",
+      "introHtml": "<p>Paste your original Attributes and levels intro text here verbatim.</p>",
+      "rows": [
+        { "attribute": "Programme tier", "levels": "Frontline; Intermediate; Advanced", "notes": "Paste original description." },
+        { "attribute": "Trainees per cohort", "levels": "User input", "notes": "Paste original description." },
+        { "attribute": "Number of cohorts", "levels": "User input", "notes": "Paste original description." },
+        { "attribute": "Planning horizon (years)", "levels": "User input", "notes": "Paste original description." },
+        { "attribute": "Outbreak response time (days)", "levels": "Fixed at 7", "notes": "Paste original description." },
+        { "attribute": "Economic cost (opportunity cost)", "levels": "On or Off", "notes": "Paste original description." }
+      ]
+    },
+    "settings": {
+      "title": "Settings",
+      "currencyHint": "Display conversion only; base currency is INR.",
+      "fxHint": "Used only to display USD equivalents.",
+      "discHint": "Annual discount rate applied where enabled.",
+      "discOutHint": "If enabled, outbreak benefits are discounted over the horizon."
+    },
+    "config": {
+      "title": "Configuration",
+      "introHtml": "<p>Paste your original Configuration tab text here verbatim.</p>",
+      "respHint": "Fixed at 7 days. Other options are visible but disabled.",
+      "econHint": "When enabled, opportunity cost components are added to total economic cost.",
+      "saveHint": "Saved scenarios are stored locally in your browser storage."
+    },
+    "results": {
+      "title": "Results",
+      "introHtml": "<p>Paste your original Results tab text here verbatim.</p>",
+      "chartTitle": "Costs and benefits",
+      "chartHint": "Chart shows total cost and total benefit under the current configuration.",
+      "briefTitle": "Briefing text"
+    },
+    "costing": {
+      "title": "Costing",
+      "introHtml": "<p>Paste your original Costing tab text here verbatim.</p>",
+      "exportTitle": "Export"
+    },
+    "sensitivity": {
+      "title": "Sensitivity",
+      "introHtml": "<p>Paste your original Sensitivity tab text here verbatim.</p>",
+      "sensVHint": "Overrides tier value per outbreak for sensitivity table only.",
+      "sensGHint": "Overrides tier graduation rate for sensitivity table only.",
+      "sensFHint": "Overrides tier outbreak frequency for sensitivity table only.",
+      "sensRunHint": "Uses fixed response time of 7 days."
+    },
+    "copilot": {
+      "title": "Copilot",
+      "introHtml": "<p>Paste your original Copilot tab text here verbatim.</p><p class=\"muted\">This tab does not send data to external services. It prepares a package that you copy and paste into your own Copilot environment.</p>",
+      "hint": "Use the University Copilot environment where available."
+    },
+    "technical": {
+      "title": "Technical appendix",
+      "html": "<p>Paste your original Technical appendix text here verbatim.</p><p class=\"muted\">This build computes costs and benefits locally in the browser using the JSON configuration files in the same folder.</p>"
+    }
+  },
+  "copilotPrompt": {
+    "text": "Read the JSON block and produce a structured policy briefing with: Executive summary, Scenario configuration, Results table, Interpretation, Key assumptions, Sensitivity considerations, and Practical implications. Use the JSON values exactly. Provide amounts in both INR and USD using the provided INR per USD rate."
+  }
+}

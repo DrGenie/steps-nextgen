@@ -1,0 +1,52 @@
+# File: steps_ng_data_cost.json
+{
+  "tiers": {
+    "frontline": {
+      "label": "Frontline aggregated template",
+      "components": [
+        { "major": "Direct cost", "category": "Salary and benefits", "subCategory": "In country programme staff", "amountTotal": 1782451, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Equipment and supplies", "subCategory": "Office equipment (staff and faculty)", "amountTotal": 33333, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Equipment and supplies", "subCategory": "Office software (staff and faculty)", "amountTotal": 3333, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Facilities", "subCategory": "Rent and utilities (staff and faculty)", "amountTotal": 200000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Training", "subCategory": "Materials", "amountTotal": 5000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Training", "subCategory": "Workshops and seminars", "amountTotal": 890117, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Travel expenses", "subCategory": "In country travel", "amountTotal": 5410417, "isOpportunityCost": false, "description": "" },
+        { "major": "Indirect costs", "category": "Indirect and opportunity costs", "subCategory": "Indirect including opportunity cost of trainee time", "amountTotal": 9089142, "isOpportunityCost": true, "description": "" }
+      ]
+    },
+    "intermediate": {
+      "label": "Intermediate aggregated template",
+      "components": [
+        { "major": "Direct cost", "category": "Salary and benefits", "subCategory": "In country programme staff", "amountTotal": 24751500, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Salary and benefits", "subCategory": "Other", "amountTotal": 100000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Equipment and supplies", "subCategory": "Office equipment (staff and faculty)", "amountTotal": 1720000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Equipment and supplies", "subCategory": "Office software (staff and faculty)", "amountTotal": 7230000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Facilities", "subCategory": "Rent and utilities (staff and faculty)", "amountTotal": 4595000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Training", "subCategory": "Materials", "amountTotal": 145000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Training", "subCategory": "Workshops and seminars", "amountTotal": 6899950, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Travel expenses", "subCategory": "In country travel", "amountTotal": 152756875, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Travel expenses", "subCategory": "International travel", "amountTotal": 34816125, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Other expenses", "subCategory": "Other direct costs", "amountTotal": 34882000, "isOpportunityCost": false, "description": "" },
+        { "major": "Indirect costs", "category": "Indirect and opportunity costs", "subCategory": "Indirect including opportunity cost of trainee time", "amountTotal": 93200454, "isOpportunityCost": true, "description": "" }
+      ]
+    },
+    "advanced": {
+      "label": "Advanced aggregated template",
+      "components": [
+        { "major": "Direct cost", "category": "Salary and benefits", "subCategory": "In country programme staff", "amountTotal": 47660000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Equipment and supplies", "subCategory": "Office equipment (staff and faculty)", "amountTotal": 4020000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Equipment and supplies", "subCategory": "Office software (staff and faculty)", "amountTotal": 5310000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Facilities", "subCategory": "Rent and utilities (staff and faculty)", "amountTotal": 7375000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Trainee support", "subCategory": "Allowances", "amountTotal": 25000000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Trainee support", "subCategory": "Trainee equipment", "amountTotal": 1000000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Trainee support", "subCategory": "Trainee software", "amountTotal": 500000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Training", "subCategory": "Materials", "amountTotal": 700000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Training", "subCategory": "Workshops and seminars", "amountTotal": 5441200, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Travel expenses", "subCategory": "In country travel", "amountTotal": 107499500, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Travel expenses", "subCategory": "International travel", "amountTotal": 83300000, "isOpportunityCost": false, "description": "" },
+        { "major": "Direct cost", "category": "Other expenses", "subCategory": "Other direct costs", "amountTotal": 1231000, "isOpportunityCost": false, "description": "" },
+        { "major": "Indirect costs", "category": "Indirect and opportunity costs", "subCategory": "Indirect including opportunity cost of trainee time", "amountTotal": 86711010, "isOpportunityCost": true, "description": "" }
+      ]
+    }
+  }
+}

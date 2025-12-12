@@ -1,0 +1,406 @@
+# File: index.html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STEPS FETP India Decision Aid</title>
+  <link rel="stylesheet" href="steps_ng_styles.css" />
+  <meta name="color-scheme" content="light dark" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <div class="logo-circle" aria-hidden="true">S</div>
+      <div class="title-block">
+        <div class="app-title">STEPS</div>
+        <div class="app-subtitle" id="subtitleText">FETP India Decision Aid</div>
+      </div>
+    </div>
+
+    <div class="header-mid" id="headerMid">
+      <div class="header-mid-line" id="headerLine1"></div>
+      <div class="header-mid-line" id="headerLine2"></div>
+    </div>
+
+    <div class="header-right">
+      <span class="badge badge-primary" id="buildBadge">Next-gen build</span>
+      <span class="badge badge-soft" id="dataStatusBadge">Loading data</span>
+      <button class="btn-ghost-small" id="themeToggleBtn" type="button" title="Toggle theme">Theme</button>
+      <button class="btn-primary-small" id="copyCopilotTopBtn" type="button" title="Copy Copilot package">Copy</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
+
+    <section class="tabcontent active" id="aboutTab" role="tabpanel">
+      <div class="grid-2-wide">
+        <div class="card">
+          <div class="card-title-row">
+            <h2 id="aboutTitle">Purpose</h2>
+            <button class="info-icon" type="button" data-tooltip="" id="aboutTip">i</button>
+          </div>
+          <div class="prose" id="aboutBody"></div>
+
+          <div class="button-row">
+            <button class="btn-primary" type="button" id="recalcBtn">Recalculate</button>
+            <button class="btn-secondary" type="button" id="resetBtn">Reset to defaults</button>
+            <button class="btn-ghost" type="button" id="tourBtn">Guided tour</button>
+          </div>
+        </div>
+
+        <div class="card card-secondary">
+          <div class="card-title-row">
+            <h2 id="snapshotTitle">Scenario snapshot</h2>
+            <span class="badge badge-outline" id="scenarioBadge">Default</span>
+          </div>
+
+          <div class="snapshot" id="snapshotBox"></div>
+
+          <div class="headline-row">
+            <div class="headline-label">
+              <span class="metric-label" id="headlineLabel">Headline indicator</span>
+              <button class="info-icon" type="button" data-tooltip="" id="headlineTip">i</button>
+            </div>
+            <span class="status-pill status-neutral" id="headlinePill">Not calculated</span>
+          </div>
+
+          <div class="headline-text" id="headlineText">
+            Configure the programme and select Recalculate.
+          </div>
+        </div>
+      </div>
+
+      <div class="card video-card">
+        <div class="card-title-row">
+          <h2 id="videoTitle">Optional introduction video</h2>
+          <button class="info-icon" type="button" data-tooltip="" id="videoTip">i</button>
+        </div>
+        <div class="video-wrap">
+          <iframe id="videoFrame" title="STEPS intro" src="about:blank"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabcontent" id="attributesTab" role="tabpanel">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 id="attrTitle">Attributes and levels</h2>
+          <button class="info-icon" type="button" data-tooltip="" id="attrTip">i</button>
+        </div>
+        <div id="attrIntro" class="prose"></div>
+        <div class="attr-table" id="attrTable"></div>
+      </div>
+    </section>
+
+    <section class="tabcontent" id="settingsTab" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title-row">
+            <h2 id="settingsTitle">Settings</h2>
+            <button class="info-icon" type="button" data-tooltip="" id="settingsTip">i</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="displayCurrency" id="currencyLabel">Display currency</label>
+              <select id="displayCurrency"></select>
+              <div class="hint" id="currencyHint"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="inrPerUsd" id="fxLabel">INR per USD</label>
+              <input id="inrPerUsd" type="number" min="1" step="1" />
+              <div class="hint" id="fxHint"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="discountRate" id="discLabel">Annual discount rate</label>
+              <input id="discountRate" type="number" min="0" max="0.2" step="0.005" />
+              <div class="hint" id="discHint"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="discountOutbreak" id="discOutLabel">Apply discounting to outbreak benefits</label>
+              <select id="discountOutbreak">
+                <option value="false">No</option>
+                <option value="true">Yes</option>
+              </select>
+              <div class="hint" id="discOutHint"></div>
+            </div>
+
+            <div class="form-group form-wide">
+              <label id="settingsLogLabel">Settings log</label>
+              <pre class="logbox" id="settingsLog"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-secondary">
+          <div class="card-title-row">
+            <h2 id="sourcesTitle">Data sources</h2>
+            <button class="info-icon" type="button" data-tooltip="" id="sourcesTip">i</button>
+          </div>
+          <pre class="logbox" id="sourcesBox"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabcontent" id="configTab" role="tabpanel">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 id="configTitle">Configuration</h2>
+          <button class="info-icon" type="button" data-tooltip="" id="configTip">i</button>
+        </div>
+
+        <div id="configIntro" class="prose"></div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="tierSelect" id="tierLabel">Programme tier</label>
+            <select id="tierSelect"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="traineesPerCohort" id="tpcLabel">Trainees per cohort</label>
+            <input id="traineesPerCohort" type="number" min="1" step="1" />
+          </div>
+
+          <div class="form-group">
+            <label for="numCohorts" id="cohortsLabel">Number of cohorts</label>
+            <input id="numCohorts" type="number" min="1" step="1" />
+          </div>
+
+          <div class="form-group">
+            <label for="planningYears" id="horizonLabel">Planning horizon (years)</label>
+            <input id="planningYears" type="number" min="1" max="30" step="1" />
+          </div>
+
+          <div class="form-group">
+            <label for="responseDays" id="respLabel">Outbreak response time (days)</label>
+            <select id="responseDays"></select>
+            <div class="hint" id="respHint"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="economicCost" id="econLabel">Economic cost (include opportunity cost)</label>
+            <select id="economicCost">
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+            <div class="hint" id="econHint"></div>
+          </div>
+
+          <div class="form-group form-wide">
+            <div class="button-row">
+              <button class="btn-primary" type="button" id="applyBtn">Apply configuration</button>
+              <button class="btn-secondary" type="button" id="saveBtn">Save scenario</button>
+              <button class="btn-ghost" type="button" id="loadBtn">Load scenario</button>
+            </div>
+            <div class="hint" id="saveHint"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-secondary">
+        <div class="card-title-row">
+          <h2 id="assumpTitle">Assumption log</h2>
+          <button class="info-icon" type="button" data-tooltip="" id="assumpTip">i</button>
+        </div>
+        <pre class="assump" id="assumpBox"></pre>
+      </div>
+    </section>
+
+    <section class="tabcontent" id="resultsTab" role="tabpanel">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 id="resultsTitle">Results</h2>
+          <button class="info-icon" type="button" data-tooltip="" id="resultsTip">i</button>
+        </div>
+
+        <div id="resultsIntro" class="prose"></div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="chart-block">
+          <h3 id="chartTitle">Costs and benefits</h3>
+          <canvas id="cbChart" height="140"></canvas>
+          <div class="hint" id="chartHint"></div>
+        </div>
+
+        <div class="briefing">
+          <h3 id="briefTitle">Briefing text</h3>
+          <div class="prose" id="briefBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabcontent" id="costingTab" role="tabpanel">
+      <div class="grid-2-wide">
+        <div class="card">
+          <div class="card-title-row">
+            <h2 id="costingTitle">Costing</h2>
+            <button class="info-icon" type="button" data-tooltip="" id="costingTip">i</button>
+          </div>
+
+          <div id="costingIntro" class="prose"></div>
+
+          <div class="mini-cards" id="costSummary"></div>
+
+          <div class="table-wrap">
+            <table class="table" id="costTable">
+              <thead>
+                <tr>
+                  <th>Major</th>
+                  <th>Category</th>
+                  <th>Sub-category</th>
+                  <th class="num">Total</th>
+                  <th>Opportunity</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="error hidden" id="costErr"></div>
+        </div>
+
+        <div class="card card-secondary">
+          <div class="card-title-row">
+            <h2 id="exportTitle">Export</h2>
+            <button class="info-icon" type="button" data-tooltip="" id="exportTip">i</button>
+          </div>
+
+          <div class="button-row">
+            <button class="btn-primary-small" type="button" id="printBtn">Print / PDF</button>
+            <button class="btn-ghost-small" type="button" id="copySummaryBtn">Copy summary</button>
+          </div>
+
+          <pre class="logbox" id="exportBox"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabcontent" id="sensitivityTab" role="tabpanel">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 id="sensTitle">Sensitivity</h2>
+          <button class="info-icon" type="button" data-tooltip="" id="sensTip">i</button>
+        </div>
+
+        <div id="sensIntro" class="prose"></div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="sensOutbreakValue" id="sensVLabel">Value per outbreak (INR)</label>
+            <input id="sensOutbreakValue" type="number" min="0" step="1000000" />
+            <div class="hint" id="sensVHint"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="sensGradRate" id="sensGLabel">Graduation rate</label>
+            <input id="sensGradRate" type="number" min="0" max="1" step="0.01" />
+            <div class="hint" id="sensGHint"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="sensOutbreakFreq" id="sensFLabel">Outbreaks per cohort per year</label>
+            <input id="sensOutbreakFreq" type="number" min="0" step="0.05" />
+            <div class="hint" id="sensFHint"></div>
+          </div>
+
+          <div class="form-group">
+            <label id="sensRunLabel">Run</label>
+            <button class="btn-primary" type="button" id="sensRunBtn">Update table</button>
+            <div class="hint" id="sensRunHint"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="sensTable">
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th class="num">Total cost</th>
+                <th class="num">Total benefit</th>
+                <th class="num">Net benefit</th>
+                <th class="num">BCR</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="hint" id="sensCaption"></div>
+      </div>
+    </section>
+
+    <section class="tabcontent" id="copilotTab" role="tabpanel">
+      <div class="grid-2-wide">
+        <div class="card">
+          <div class="card-title-row">
+            <h2 id="copilotTitle">Copilot</h2>
+            <button class="info-icon" type="button" data-tooltip="" id="copilotTip">i</button>
+          </div>
+
+          <div id="copilotIntro" class="prose"></div>
+
+          <div class="button-row">
+            <button class="btn-primary" type="button" id="copilotGenBtn">Generate package</button>
+            <button class="btn-secondary" type="button" id="copilotCopyBtn">Copy package</button>
+          </div>
+
+          <div class="hint" id="copilotHint"></div>
+        </div>
+
+        <div class="card dark-card">
+          <div class="dark-header">
+            <div>
+              <div class="dark-title" id="pkgTitle">Prompt + JSON package</div>
+              <div class="dark-sub" id="pkgSub">Generated locally</div>
+            </div>
+            <button class="dark-copy" type="button" id="copilotCopyBtn2">Copy</button>
+          </div>
+          <textarea id="copilotBox" spellcheck="false"></textarea>
+          <div class="dark-footer">
+            <span id="copilotStatusText">Not generated.</span>
+            <span class="pill" id="copilotStatusPill">Idle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabcontent" id="technicalTab" role="tabpanel">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 id="techTitle">Technical appendix</h2>
+          <button class="info-icon" type="button" data-tooltip="" id="techTip">i</button>
+        </div>
+        <div id="techBody" class="prose"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="tour-overlay hidden" id="tourOverlay" aria-hidden="true"></div>
+  <div class="tour-pop hidden" id="tourPop" role="dialog" aria-modal="true">
+    <div class="tour-head">
+      <div class="tour-title" id="tourTitle">Tour</div>
+      <button class="tour-close" id="tourClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="tour-body" id="tourBody"></div>
+    <div class="tour-foot">
+      <div class="tour-step" id="tourStep"></div>
+      <div class="tour-btns">
+        <button class="btn-ghost-small" id="tourPrev" type="button">Back</button>
+        <button class="btn-primary-small" id="tourNext" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="steps_ng_app.js"></script>
+</body>
+</html>
